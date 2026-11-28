@@ -17,6 +17,7 @@ namespace ApiKalumAuth.DBContext
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            builder.Entity<ApplicationUser>().Property(u => u.IdentityUserId).HasDefaultValue("0");
         }
     }
 }

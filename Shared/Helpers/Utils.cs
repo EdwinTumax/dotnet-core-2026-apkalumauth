@@ -28,7 +28,8 @@ namespace ApiKalumAuth.Shared.Helpers
         {
             List<Claim> claims =  roles.Select(r => new Claim(ClaimTypes.Role, r)).ToList();
             claims.Add(new Claim("username",applicationUser.UserName));
-            claims.Add(new Claim("email", applicationUser.Email));            
+            claims.Add(new Claim("email", applicationUser.Email));  
+            claims.Add(new Claim("identityUserId", applicationUser.IdentityUserId));          
             SymmetricSecurityKey key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(this._configuration.GetValue<string>("LocalServer:Auth:Key")));
             SigningCredentials credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             DateTime expiration = DateTime.UtcNow.AddHours(1);

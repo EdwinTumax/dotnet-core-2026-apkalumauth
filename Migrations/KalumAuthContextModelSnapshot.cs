@@ -44,6 +44,11 @@ namespace ApiKalumAuth.Migrations
                     b.Property<string>("FirstName")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("IdentityUserId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("0");
+
                     b.Property<string>("LastName")
                         .HasColumnType("nvarchar(max)");
 

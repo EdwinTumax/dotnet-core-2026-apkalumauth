@@ -10,5 +10,6 @@ namespace ApiKalumAuth.Entities
     {
         public string FirstName {get;set;}
         public string LastName {get;set;}   
+        public string IdentityUserId {get;set;} = "0";
     }
 }
